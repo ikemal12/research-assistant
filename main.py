@@ -2,6 +2,16 @@ import ollama
 
 model = "gemma3:latest"
 
-response = ollama.chat(model=model, messages=[{"role": "user", "content": "Write a poem about 2026"}])
+messages=[
+    {
+        "role": "system", 
+        "content": "You are a scientific research assistant. Keep your answers clear and concise."
+    },
+    {
+        "role": "user", 
+        "content": "Is mitochondria the powerhouse of the cell?"
+    }]
 
-print(response)
+response = ollama.chat(model=model, messages=messages)
+
+print(response["message"]["content"])
