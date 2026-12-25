@@ -7,11 +7,12 @@ messages=[
         "role": "system", 
         "content": "You are a scientific research assistant. Keep your answers clear and concise."
     },
-    {
-        "role": "user", 
-        "content": "Is mitochondria the powerhouse of the cell?"
-    }]
+]
 
-response = ollama.chat(model=model, messages=messages)
-
-print(response["message"]["content"])
+while True:
+    question = input(">>: ")
+    messages.append({"role": "user", "content": question})
+    response = ollama.chat(model=model, messages=messages)
+    reply = response["message"]["content"]
+    print(reply)
+    messages.append({"role": "assistant", "content": reply})
